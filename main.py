@@ -22,7 +22,7 @@ def inspect(path):
         records.append({"number":number,"bytes":size,"shape_type":record_shape,"shape_name":TYPES.get(record_shape,"Unknown")}); pos+=size
     return {"file_bytes":len(data),"version":version,"shape_type":shape,"shape_name":TYPES.get(shape,"Unknown"),"record_count":len(records),"bounds":{"min_x":bounds[0],"min_y":bounds[1],"max_x":bounds[2],"max_y":bounds[3]},"records":records,"issues":issues,"ok":not issues}
 def self_test():
-    h=bytearray(100); struct.pack_into(">i",h,0,9994); struct.pack_into(">i",h,24,54); struct.pack_into("<i",h,28,1000); struct.pack_into("<i",h,32,0)
+    h=bytearray(100); struct.pack_into(">i",h,0,9994); struct.pack_into(">i",h,24,56); struct.pack_into("<i",h,28,1000); struct.pack_into("<i",h,32,0)
     record=struct.pack(">2i",1,2)+struct.pack("<i",0)
     import tempfile
     with tempfile.NamedTemporaryFile() as f:
